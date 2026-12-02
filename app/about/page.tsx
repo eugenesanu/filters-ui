@@ -47,7 +47,6 @@ export default function About() {
               </a>{" "}
               on my site.
             </p>
-            <p>I work US and European hours, and I’m open to full-time roles and long contracts.</p>
           </div>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
