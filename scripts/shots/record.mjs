@@ -198,7 +198,12 @@ const CLOCK = `(() => {
     node.style.width = Math.max(1, size / 11) + "px";
     node.style.height = h + "px";
     node.style.background = cs.color;
-    node.style.transform = "translate(" + x + "px," + (r.top + (r.height - h) / 2) + "px)";
+    // A text area is taller than its line: the caret stands on the first line (one-line notes only).
+    const lh = parseFloat(cs.lineHeight) || h;
+    const y = el.tagName === "TEXTAREA"
+      ? r.top + parseFloat(cs.borderTopWidth) + parseFloat(cs.paddingTop) + (lh - h) / 2 - el.scrollTop
+      : r.top + (r.height - h) / 2;
+    node.style.transform = "translate(" + x + "px," + y + "px)";
   };
 
   // The pointer: drawn by the recorder above everything, never by the page.
