@@ -8,6 +8,9 @@ import { buttonClasses } from "@/registry/ui/button-classes";
 
 export const metadata: Metadata = pageMetadata({ title: ABOUT_SEO.title, description: ABOUT_SEO.description, path: "/about" });
 
+const TEXT_LINK =
+  "rounded-[4px] text-text underline decoration-control-border decoration-1 underline-offset-[3px] transition-[text-decoration-color] duration-200 ease-smooth hover:decoration-current";
+
 export default function About() {
   return (
     <div className="flex min-h-dvh flex-col">
@@ -23,25 +26,28 @@ export default function About() {
           </p>
 
           <div className="mt-10 space-y-5 text-[16px] leading-[1.65] text-pretty text-mute sm:text-[17px]">
-            <p className="text-text">
-              I lead concepts from 0 to 1. I design web products, write the code that ships them, and study how
-              customers use them.
+            <p className="text-text">I lead concepts from 0 to 1. I design products and I ship them in code.</p>
+            <p>
+              I’ve done this for more than 12 years because I love technology. These days that means AI agents. I
+              build with them every day, and I keep thinking about how people work with them: how you hand an agent a
+              task, check what it did and step in when it gets it wrong.
             </p>
             <p>
-              For 12+ years I’ve designed and shipped products, since 2020 mostly with US startups: 47 shipped, 3
-              acquired (Clearbit by HubSpot, Qualibrate by Copado, and AlphaUX). I led design for the last five years,
-              Apollo.io among them.
-              The products I’ve designed have reached over 2 million users.
+              When something makes me curious, I build it. FiltersUI grew out of the filters I designed for a car
+              search concept. I rebuilt them as a free, open-source library, and more will follow.
             </p>
             <p>
-              I start with the problem, not the screen, and put the most care into the parts nobody puts in a
-              portfolio: the empty table, the failed payment, the step that isn’t set up yet.
+              My other library is{" "}
+              <a href="https://ai-agents-ui-iota.vercel.app" target="_blank" rel="noopener" className={TEXT_LINK}>
+                Agent Parts
+              </a>
+              , interface parts for AI agents. I also{" "}
+              <a href={`${site.author.url}/writing/`} target="_blank" rel="noopener" className={TEXT_LINK}>
+                write about design
+              </a>{" "}
+              on my site.
             </p>
-            <p>
-              FiltersUI grew out of the filters I designed for a car search concept. I rebuilt them as a free,
-              open-source library, and more will follow.
-            </p>
-            <p>I work across US and European time zones and I’m open to full-time roles and long contracts.</p>
+            <p>I work US and European hours, and I’m open to full-time roles and long contracts.</p>
           </div>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
