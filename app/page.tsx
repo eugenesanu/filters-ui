@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { HeroBackdrop } from "@/components/hero-backdrop";
 import { JsonLd } from "@/components/json-ld";
@@ -40,6 +41,9 @@ export default function Home() {
             <p className="mt-4 max-w-[560px] text-[17px] leading-[1.5] text-pretty text-mute sm:text-[18px]">{HERO.subtitle}</p>
             {site.isPublic && (
               <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Link href="/install" className={buttonClasses({ size: "lg" })}>
+                  Get started
+                </Link>
                 <a href={site.repoUrl} target="_blank" rel="noopener" className={buttonClasses({ variant: "secondary", size: "lg" })}>
                   View on GitHub
                 </a>

@@ -123,6 +123,11 @@ export const ABOUT_SEO = {
   description: `${site.author.name}, product designer and design engineer, made ${site.name}: free, MIT-licensed filter components for React and Tailwind, with prompts for AI tools.`,
 };
 
+export const INSTALL_SEO = {
+  title: `Install ${site.name}: React filter components with the shadcn CLI`,
+  description: `Add ${site.name} filters to a React and Tailwind app: set up shadcn, add a filter with one command, use it, and match your light and dark theme.`,
+};
+
 export const KIND_LABEL: Record<RegistryItem["kind"], string> = { filter: "Filter", basic: "Basic", block: "Block" };
 
 export function itemSeo(item: RegistryItem) {

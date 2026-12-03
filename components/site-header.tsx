@@ -31,18 +31,25 @@ export function SiteHeader() {
         </div>
         <nav aria-label="Site" className="flex items-center">
           <Link
+            href="/install"
+            className="me-4 inline-flex h-11 items-center whitespace-nowrap rounded-[4px] text-[14px] text-mute transition-[color] duration-200 ease-smooth hover:text-text"
+          >
+            Install
+          </Link>
+          <Link
             href="/about"
             className="me-3 inline-flex h-11 items-center whitespace-nowrap rounded-[4px] text-[14px] text-mute transition-[color] duration-200 ease-smooth hover:text-text"
           >
             About
           </Link>
           <ThemeSwitch />
+          {/* Under 360px the row is full; the footer's GitHub link stands in. */}
           <a
             href={site.repoUrl}
             target="_blank"
             rel="noopener"
             aria-label="FiltersUI on GitHub (opens in a new tab)"
-            className="-me-2.5 inline-flex size-11 items-center justify-center rounded-[10px] text-mute transition-[color] duration-200 ease-smooth hover:text-text"
+            className="-me-2.5 inline-flex size-11 items-center max-[359px]:hidden justify-center rounded-[10px] text-mute transition-[color] duration-200 ease-smooth hover:text-text"
           >
             <GitHubMark className="size-5" />
           </a>

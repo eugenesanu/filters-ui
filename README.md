@@ -42,6 +42,8 @@ Open a filter on [filtersui.com](https://filtersui.com) and try it. Then take it
 
 Needs React 19, Tailwind CSS 4.2 or later and TypeScript.
 
+First time with shadcn, or want the light theme? Follow the [install guide](https://filtersui.com/install).
+
 <a href="https://filtersui.com/filters/range-histogram">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset=".github/readme/copy-light.png">

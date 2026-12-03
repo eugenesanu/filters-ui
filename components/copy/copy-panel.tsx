@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useMemo, useState, type ReactNode } from "react";
 import { cn } from "@/registry/lib/cn";
 import { readingKey } from "@/registry/lib/direction";
@@ -8,6 +9,7 @@ import { Select } from "@/registry/ui/select";
 import { htmlOf, type Highlighted } from "@/components/copy/code-html";
 import { CopyButton } from "@/components/copy/copy-button";
 import { useStored } from "@/components/copy/use-stored";
+import { CommandRow, ManagerPicker, shadcnCommand, useManager } from "@/components/copy/command";
 import { TARGETS, type CodeFile, type PanelData, type Target } from "@/components/copy/panel-types";
 import { promptText } from "@/components/copy/prompt-text";
 
@@ -17,9 +19,6 @@ const TABS = ["prompt", "code", "install"] as const;
 type Tab = (typeof TABS)[number];
 const TAB_LABELS: Record<Tab, string> = { prompt: "Prompt", code: "Code", install: "Install" };
 const LENGTHS = ["full", "short"] as const;
-const MANAGERS = ["npm", "pnpm", "yarn", "bun"] as const;
-type Manager = (typeof MANAGERS)[number];
-const RUN: Record<Manager, string> = { npm: "npx", pnpm: "pnpm dlx", yarn: "yarn", bun: "bunx --bun" };
 
 const allFiles = (files: CodeFile[]) => files.map((file) => `// ${file.savePath}\n\n${file.source.trimEnd()}`).join("\n\n");
 
@@ -40,17 +39,6 @@ function Code({ code, className }: { code: Highlighted; className?: string }) {
       className={cn("fu-code fu-scroll overflow-auto rounded-[12px] border border-card bg-page", className)}
       dangerouslySetInnerHTML={{ __html: html }}
     />
-  );
-}
-
-function CommandRow({ command, announce, copyLabel }: { command: string; announce: string; copyLabel: string }) {
-  return (
-    <div className="flex items-center gap-2 rounded-[12px] border border-card bg-page py-1.5 ps-4 pe-1.5">
-      <code dir="ltr" className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap py-1.5 font-mono text-[13px] leading-5 text-mute [mask-image:linear-gradient(to_right,#000_calc(100%-24px),transparent)] [scrollbar-width:none]">
-        {command}
-      </code>
-      <CopyButton text={command} announce={announce} ariaLabel={copyLabel} />
-    </div>
   );
 }
 
@@ -261,31 +249,18 @@ function CodeTab({ data }: { data: PanelData }) {
 }
 
 function InstallTab({ data }: { data: PanelData }) {
-  const [manager, setManager] = useStored<Manager>("fu:manager", "npm", MANAGERS);
-  const command = `${RUN[manager]} shadcn@latest add ${data.registryUrl}`;
+  const [manager, setManager] = useManager();
 
   return (
     <div className="flex flex-col gap-4">
-      <div role="group" aria-label="Package manager" className="-ms-2 flex items-center gap-1 text-[13px] leading-5">
-        {MANAGERS.map((m) => (
-          <button
-            key={m}
-            type="button"
-            aria-pressed={m === manager}
-            onClick={() => setManager(m)}
-            className={cn(
-              "inline-flex h-8 cursor-pointer items-center rounded-[9px] px-2 font-mono transition-[background-color,color] duration-200 ease-smooth",
-              m === manager ? "text-text" : "text-dim hover:bg-wash hover:text-text",
-            )}
-          >
-            {m}
-          </button>
-        ))}
-      </div>
-      <CommandRow command={command} announce="Install command copied" copyLabel="Copy install command" />
+      <ManagerPicker manager={manager} onChange={setManager} />
+      <CommandRow command={shadcnCommand(manager, `add ${data.registryUrl}`)} announce="Install command copied" copyLabel="Copy install command" />
       <p className="text-[14px] leading-[22px] text-mute">{data.needs}</p>
       <p className="text-[14px] leading-[22px] text-dim">
-        No components.json? Copy the prompt, or the files from Code, into your project instead.
+        First time with shadcn? Follow the{" "}
+        <Link href="/install" className="rounded-[4px] text-mute underline decoration-control-border decoration-1 underline-offset-[3px] transition-[color,text-decoration-color] duration-200 ease-smooth hover:text-text hover:decoration-current">
+          install guide
+        </Link>
       </p>
     </div>
   );
