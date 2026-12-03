@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { HeroBackdrop } from "@/components/hero-backdrop";
 import { JsonLd } from "@/components/json-ld";
+import { ShadcnBadge } from "@/components/shadcn-badge";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { BoardTile, ItemTile, TileGrid } from "@/components/tile/item-tile";
@@ -34,8 +35,9 @@ export default function Home() {
             and keeps its handles about 40px above the Filters heading. */}
         <div className="relative isolate -mt-16 pb-[100px] pt-16 lg:pb-24">
           <HeroBackdrop />
-          <section className="mx-auto max-w-[1200px] px-4 pb-12 pt-14 sm:px-8 sm:pb-14 sm:pt-16">
-            <h1 className="max-w-[760px] text-[clamp(36px,5vw,56px)] font-semibold leading-[1.05] tracking-[-0.03em] text-balance text-text">
+          <section className="mx-auto max-w-[1200px] px-4 pb-12 pt-10 sm:px-8 sm:pb-14 sm:pt-12">
+            <ShadcnBadge />
+            <h1 className="mt-6 max-w-[760px] text-[clamp(36px,5vw,56px)] font-semibold leading-[1.05] tracking-[-0.03em] text-balance text-text">
               {HERO.title}
             </h1>
             <p className="mt-4 max-w-[560px] text-[17px] leading-[1.5] text-pretty text-mute sm:text-[18px]">{HERO.subtitle}</p>

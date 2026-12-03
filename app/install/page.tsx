@@ -5,7 +5,7 @@ import { InstallGuide, type GuideCode } from "@/components/install/install-guide
 import { highlight, type CodeLang } from "@/lib/highlight";
 import { cssVariablesOf, getItemFiles } from "@/lib/registry-files";
 import { INSTALL_SEO, pageMetadata } from "@/lib/seo";
-import { registryJsonUrl, site } from "@/lib/site";
+import { registryJsonUrl } from "@/lib/site";
 import { TOKENS, type TokenName } from "@/lib/theme";
 import { ITEMS } from "@/registry/items";
 
@@ -30,12 +30,6 @@ export function PriceFilter() {
   );
 }`;
 
-const REGISTRIES = `{
-  "registries": {
-    "@filtersui": "${site.url}/r/{name}.json"
-  }
-}`;
-
 /** Every colour the library's files read: light on :root, dark under .dark. */
 function themeCss() {
   const variables = cssVariablesOf(ITEMS.flatMap((item) => getItemFiles(item).files.map((file) => file.source)));
@@ -47,10 +41,9 @@ function themeCss() {
 const code = async (title: string, source: string, lang: CodeLang): Promise<GuideCode> => ({ title, source, html: await highlight(source, lang) });
 
 export default async function Install() {
-  const [usage, theme, registries] = await Promise.all([
+  const [usage, theme] = await Promise.all([
     code("components/price-filter.tsx", USAGE, "tsx"),
     code("app/globals.css", themeCss(), "css"),
-    code("components.json", REGISTRIES, "ts"),
   ]);
 
   return (
@@ -64,7 +57,7 @@ export default async function Install() {
             Works in Next.js, Vite or any React 19 app with Tailwind CSS 4.2 or later and TypeScript.
           </p>
           <div className="mt-10">
-            <InstallGuide registryUrl={registryJsonUrl(SLUG)} slug={SLUG} usage={usage} theme={theme} registries={registries} />
+            <InstallGuide registryUrl={registryJsonUrl(SLUG)} slug={SLUG} usage={usage} theme={theme} />
           </div>
         </div>
       </main>

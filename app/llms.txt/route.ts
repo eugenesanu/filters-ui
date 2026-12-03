@@ -22,7 +22,7 @@ export function GET() {
     "",
     "- Set up shadcn once per project: `npx shadcn@latest init`",
     `- Add an item: \`npx shadcn@latest add ${registryJsonUrl("<name>")}\``,
-    `- Or add \`"registries": { "@filtersui": "${site.url}/r/{name}.json" }\` to components.json, then \`npx shadcn@latest add @filtersui/<name>\``,
+    "- Or by name, as FiltersUI is in the shadcn registry directory: `npx shadcn@latest add @filtersui/<name>`",
     "- Files go into components/filters-ui. Each item's page has a usage example and a ready prompt for AI tools.",
     `- [Install guide](${site.url}/install)`,
     `- [Registry index](${registryJsonUrl("registry")})`,

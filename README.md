@@ -2,7 +2,7 @@
 
 Free filter cards for search pages. Play with one live, then copy the code or a ready prompt for Claude Code, Cursor, v0 or Lovable.
 
-**[filtersui.com](https://filtersui.com)**
+**[filtersui.com](https://filtersui.com)** · [Listed in the shadcn directory](https://ui.shadcn.com/docs/directory?q=filtersui)
 
 <a href="https://filtersui.com">
   <picture>
@@ -38,6 +38,12 @@ Open a filter on [filtersui.com](https://filtersui.com) and try it. Then take it
 
    ```bash
    npx shadcn@latest add https://filtersui.com/r/range-histogram.json
+   ```
+
+   FiltersUI is in the shadcn registry directory, so this works too:
+
+   ```bash
+   npx shadcn@latest add @filtersui/range-histogram
    ```
 
 Needs React 19, Tailwind CSS 4.2 or later and TypeScript.

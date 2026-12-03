@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/registry/lib/cn";
+import { site } from "@/lib/site";
 import { CopyButton } from "@/components/copy/copy-button";
 import { CommandRow, ManagerPicker, shadcnCommand, useManager, type Manager } from "@/components/copy/command";
 
@@ -72,13 +73,11 @@ export function InstallGuide({
   slug,
   usage,
   theme,
-  registries,
 }: {
   registryUrl: string;
   slug: string;
   usage: GuideCode;
   theme: GuideCode;
-  registries: GuideCode;
 }) {
   const [manager, setManager] = useManager();
   const run = (args: string) => shadcnCommand(manager, args);
@@ -120,10 +119,12 @@ export function InstallGuide({
 
       <Section id="by-name" title="Add by name">
         <Note>
-          Add FiltersUI to <Mono>components.json</Mono> once:
+          FiltersUI is listed in the{" "}
+          <a href={site.shadcnDirectoryUrl} target="_blank" rel="noopener" className={TEXT_LINK}>
+            shadcn directory
+          </a>
+          , so you can add any filter by its name:
         </Note>
-        <CodeBlock code={registries} />
-        <Note>Then add any filter by its name:</Note>
         <Command command={run(`add @filtersui/${slug}`)} label="Copy add by name command" />
         <Note>Your AI assistant can now find and add filters too, through shadcn’s MCP server:</Note>
         <Command command={run("mcp init --client claude")} label="Copy MCP setup command" />

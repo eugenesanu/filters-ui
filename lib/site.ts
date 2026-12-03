@@ -6,6 +6,8 @@ export const site = {
   /** The header's GitHub icon always links to the repo; true also shows the hero and footer GitHub links. */
   isPublic: true,
   repoUrl: "https://github.com/eugenesanu/filters-ui",
+  /** FiltersUI’s entry in the shadcn registry directory. */
+  shadcnDirectoryUrl: "https://ui.shadcn.com/docs/directory?q=filtersui",
   author: { name: "Eugen Eşanu", url: "https://eugenesanu.com", github: "https://github.com/eugenesanu" },
 } as const;
 
