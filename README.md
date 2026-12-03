@@ -62,6 +62,11 @@ All the filters on one board, with Clear all and a Show button.
   </picture>
 </a>
 
+## Fixed in 1.3.5
+
+- **Date range**: when a range runs into the month before or after, the band fades out over that week's empty days instead of stopping square at the first or last day.
+- **Copy button**: its glyph sits level with the words, at the button's usual gap, and with words it keeps the same space on both sides, also when they are shorter than "Copied". The glyph and words blur over to the check and "Copied" together.
+
 ## Fixed in 1.3.4
 
 - **Filter pills**: a pill keeps its value while you drag a handle in its panel and takes the new one when you let go. Before, the pill and the pills after it changed width with every step of the drag. The pill's label also stays whole while the pill widens.

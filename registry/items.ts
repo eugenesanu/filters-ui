@@ -612,7 +612,7 @@ export const ITEMS: RegistryItem[] = [
     entry: "registry/filters/date-range.tsx",
     example: "registry/examples/date-range.tsx",
     addedIn: "1.1.0",
-    updatedIn: "1.3.4",
+    updatedIn: "1.3.5",
     states: ["ready", "loading", "error", "zero-results", "disabled", "long-labels"],
     stateNotes: {
       loading: "Day numbers stay; each day's count, each preset's count and the typed fields draw as placeholders.",
@@ -1299,7 +1299,7 @@ export const ITEMS: RegistryItem[] = [
     entry: "registry/ui/button.tsx",
     example: "registry/examples/buttons.tsx",
     addedIn: "1.0.0",
-    updatedIn: "1.0.0",
+    updatedIn: "1.3.5",
     states: ["ready"],
     value: "None. Set busy while a request runs.",
     props: [
