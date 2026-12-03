@@ -61,7 +61,7 @@ export default async function Install() {
           <h1 className="text-[34px] font-semibold leading-[1.1] tracking-[-0.025em] text-text sm:text-[40px]">Install</h1>
           <p className="mt-3 text-[16px] leading-[1.55] text-mute sm:text-[17px]">Add a filter to your React app in a minute</p>
           <p className="mt-6 text-[15px] leading-6 text-pretty text-dim">
-            Needs React 19, Tailwind CSS 4.2 or later and TypeScript. Works in Next.js, Vite and other React apps.
+            Works in Next.js, Vite or any React 19 app with Tailwind CSS 4.2 or later and TypeScript.
           </p>
           <div className="mt-10">
             <InstallGuide registryUrl={registryJsonUrl(SLUG)} slug={SLUG} usage={usage} theme={theme} registries={registries} />
