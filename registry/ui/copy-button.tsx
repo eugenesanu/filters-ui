@@ -81,11 +81,15 @@ const ICON_SQUARE: Record<ButtonSize, string> = {
   lg: "w-11 px-0 [&_svg]:size-5",
 };
 
+// The glyph's box is exactly its icon's size, so the icon centres on the words and the gap is the button's own.
+const GLYPH: Record<ButtonSize, string> = { sm: "size-4", md: "size-4", lg: "size-[18px]" };
+const SQUARE_GLYPH: Record<ButtonSize, string> = { sm: "size-4", md: "size-[18px]", lg: "size-5" };
+
 /**
- * Copies text and confirms it in place: the copy glyph turns into a check that draws in, the words swap to "Copied"
- * through a short blur, and a polite status tells screen readers. The button keeps its width, its focus and its look;
- * a second press inside the 1.6s window copies again and is announced again. On failure it says "Failed".
- * Icon-only, it also shows a small "Copy" / "Copied" tip on hover and keyboard focus.
+ * Copies text and confirms it in place: "Copy" and its glyph blur over to "Copied" with a check that draws in, and a
+ * polite status tells screen readers. The button keeps its width, its focus and its look, with even space on both
+ * sides of whatever it shows; a second press inside the 1.6s window copies again and is announced again. On failure
+ * it says "Failed". Icon-only, it also shows a small "Copy" / "Copied" tip on hover and keyboard focus.
  */
 export function CopyButton({
   text,
@@ -129,7 +133,7 @@ export function CopyButton({
 
   const copied = state === "copied";
   const iconOnly = label === undefined;
-  const words = copied ? copiedLabel : state === "failed" ? "Failed" : label;
+  const words: Record<State, string | undefined> = { idle: label, copied: copiedLabel, failed: "Failed" };
 
   return (
     <>
@@ -139,27 +143,36 @@ export function CopyButton({
         aria-label={iconOnly ? (copied ? copiedLabel : (ariaLabel ?? "Copy")) : ariaLabel}
         data-state={state}
         className={cn(
-          buttonClasses({ variant, size, before: icon && !iconOnly }),
+          buttonClasses({ variant, size }),
           iconOnly && ICON_SQUARE[size],
           "group/copy",
           className,
         )}
         {...props}
       >
-        {icon && <CopyGlyph copied={copied} />}
-        {!iconOnly && (
-          // Every label sits in one grid cell, so the widest sets the width and nothing jumps as they swap.
-          <span className="inline-grid justify-items-center [&>*]:[grid-area:1/1]">
-            {[label, copiedLabel, "Failed"].map((word) => (
+        {iconOnly ? (
+          icon && <CopyGlyph copied={copied} className={SQUARE_GLYPH[size]} />
+        ) : (
+          // Each state, glyph and words, sits unseen in one grid cell, so the widest sets the width. The shown state lies
+          // centred over them, with the same space on both sides, and the states blur over into each other.
+          <span className="relative inline-grid [gap:inherit]">
+            {(Object.keys(words) as State[]).map((key) => (
+              <span key={key} aria-hidden="true" className="invisible inline-flex items-center [gap:inherit] [grid-area:1/1]">
+                {icon && <span className={cn("shrink-0", GLYPH[size])} />}
+                {words[key]}
+              </span>
+            ))}
+            {(Object.keys(words) as State[]).map((key) => (
               <span
-                key={word}
-                aria-hidden={word !== words || undefined}
+                key={key}
+                aria-hidden={key !== state || undefined}
                 className={cn(
-                  "transition-[opacity,translate,filter] duration-150 ease-in-out motion-reduce:transition-none",
-                  word === words ? "translate-y-0 opacity-100 blur-none" : "pointer-events-none translate-y-1 opacity-0 blur-[2px]",
+                  "absolute inset-0 flex items-center justify-center [gap:inherit] transition-[opacity,filter] duration-150 ease-in-out motion-reduce:transition-none",
+                  key === state ? "opacity-100 blur-none" : "pointer-events-none opacity-0 blur-[2px]",
                 )}
               >
-                {word}
+                {icon && <CopyGlyph copied={key === "copied" && copied} className={GLYPH[size]} />}
+                {words[key]}
               </span>
             ))}
           </span>
