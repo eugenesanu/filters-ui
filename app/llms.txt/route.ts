@@ -50,6 +50,7 @@ export function GET() {
     "## Docs",
     "",
     `- [Install guide](${site.url}/install): set up, add a filter, use it, light and dark colours, add by name, with an AI prompt, without shadcn, update a filter, if something looks off`,
+    `- [Film](${site.url}/film): the library in 28 seconds`,
     `- [About](${site.url}/about)`,
     `- [GitHub](${site.repoUrl}): the README, with notes on each release`,
     ...GROUPS.flatMap(({ kind, title }) => [

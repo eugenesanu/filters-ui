@@ -123,6 +123,16 @@ export const ABOUT_SEO = {
   description: `${site.author.name}, product designer and design engineer, made ${site.name}: free, MIT-licensed filter components for React and Tailwind, with prompts for AI tools.`,
 };
 
+/** The film: the site serves the 1080p copy and its first picture. */
+export const FILM = { video: "/film/filtersui-film-1080.mp4", poster: "/film/poster.jpg" };
+
+export const FILM_SEO = {
+  title: `${site.name} in 28 seconds: the film`,
+  heading: `${site.name} in 28 seconds`,
+  lead: "Every filter in the library, in any language, light or dark.",
+  description: `A 28-second film of ${site.name}: every filter in the library, right to left and in your locale, light and dark, and the three ways to take one.`,
+};
+
 export const INSTALL_SEO = {
   title: `Install ${site.name}: React filter components with the shadcn CLI`,
   description: `Add ${site.name} filters to a React and Tailwind app: set up shadcn, add a filter with one command, use it, and match your light and dark theme.`,

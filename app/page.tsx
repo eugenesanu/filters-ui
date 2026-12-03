@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { HeroBackdrop } from "@/components/hero-backdrop";
 import { JsonLd } from "@/components/json-ld";
+import { PlayMark } from "@/components/play-mark";
 import { ShadcnBadge } from "@/components/shadcn-badge";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -49,6 +50,10 @@ export default function Home() {
                 <a href={site.repoUrl} target="_blank" rel="noopener" className={buttonClasses({ variant: "secondary", size: "lg" })}>
                   View on GitHub
                 </a>
+                <Link href="/film" className={buttonClasses({ variant: "ghost", size: "lg", before: true })}>
+                  <PlayMark />
+                  Watch the film
+                </Link>
               </div>
             )}
           </section>

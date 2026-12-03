@@ -2,13 +2,21 @@
 
 Free filter cards for search pages. Play with one live, then copy the code or a ready prompt for Claude Code, Cursor, v0 or Lovable.
 
-**[filtersui.com](https://filtersui.com)** · [Listed in the shadcn directory](https://ui.shadcn.com/docs/directory?q=filtersui)
+**[filtersui.com](https://filtersui.com)** · [Listed in the shadcn directory](https://ui.shadcn.com/docs/directory?q=filtersui) · [Watch the film](https://filtersui.com/film)
 
 <a href="https://filtersui.com">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset=".github/readme/cover-light.png">
     <img src=".github/readme/cover-dark.png" width="100%" alt="FiltersUI filters in a grid: colour swatches, price range, sentence search, rules, body style, budget and a filter panel">
   </picture>
+</a>
+
+## The film
+
+The library in 28 seconds, with sound. Press the picture to watch it on [filtersui.com/film](https://filtersui.com/film).
+
+<a href="https://filtersui.com/film">
+  <img src=".github/readme/film.png" width="100%" alt="The FiltersUI film: every filter in the library on one screen, with a play button">
 </a>
 
 ## What's inside
