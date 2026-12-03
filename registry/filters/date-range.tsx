@@ -591,13 +591,35 @@ export function DateRange({
     );
   };
 
+  // A band that runs on into the month before or after fades out over the empty days of the week, so it reads as going
+  // on rather than cut off.
+  const runOn = (cells: number, side: "start" | "end", on: boolean, delay: number) =>
+    cells > 0 && (
+      <span
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute inset-y-0 from-transparent to-[var(--fu-selected,#1F2747)] pointer-coarse:inset-y-0.5 forced-colors:hidden",
+          "transition-opacity duration-200 ease-out motion-reduce:transition-none",
+          side === "start" ? "start-0 bg-linear-to-r rtl:bg-linear-to-l" : "end-0 bg-linear-to-l rtl:bg-linear-to-r",
+          on ? "opacity-100" : "opacity-0",
+        )}
+        style={{ width: `calc(${cells} * 100% / 7 + 0.5px)`, transitionDelay: `${on ? delay : 0}ms` }}
+      />
+    );
+
   const renderGrid = (month: string, live: boolean) => {
     const [year, monthIndex] = parts(month);
+    const first = `${month.slice(0, 8)}01`;
     const last = `${month.slice(0, 8)}${pad(daysIn(year, monthIndex))}`;
     const timingOf = timingIn(month, last);
-    return weeksOf(month).map((week, w) => (
+    const weeks = weeksOf(month);
+    const fromBefore = !!band && band.start < first && band.end >= first;
+    const intoAfter = !!band && band.end > last && band.start <= last;
+    return weeks.map((week, w) => (
       // Keyed by month, so a new month mounts fresh instead of animating the old days' bands away.
-      <div key={`${month}-${w}`} role={live ? "row" : undefined} className="grid grid-cols-7">
+      <div key={`${month}-${w}`} role={live ? "row" : undefined} className="relative grid grid-cols-7">
+        {w === 0 && runOn(week.indexOf(first), "start", fromBefore, timingOf(first).delay)}
+        {w === weeks.length - 1 && runOn(6 - week.indexOf(last), "end", intoAfter, timingOf(last).delay)}
         {week.map((day, c) => {
           if (!day) return <div key={c} role={live ? "gridcell" : undefined} className="h-10 pointer-coarse:h-11" />;
           const n = Number(day.slice(8, 10));
