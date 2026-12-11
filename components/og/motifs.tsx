@@ -78,7 +78,14 @@ function Tile({ body, on = false, width = 184, height = 105, scale = 1 }: { body
   );
 }
 
-// About a paint's oklch lightness (exact for greys), as the swatch reads it for its check and its dark-card rim.
+// The swatch's edge: its paint with 18% of the text colour (mixed in sRGB here, oklab in the component).
+function towardText(hex: string) {
+  const channels = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const text = channels(C.text);
+  return `rgb(${channels(hex).map((c, i) => Math.round(c * 0.82 + text[i] * 0.18)).join(" ")})`;
+}
+
+// About a paint's oklch lightness (exact for greys), as the swatch reads it for its check.
 function lightnessOf(hex: string) {
   const [r, g, b] = [1, 3, 5].map((i) => {
     const c = parseInt(hex.slice(i, i + 2), 16) / 255;
@@ -99,7 +106,7 @@ function Swatch({ name, on = false, width = 95, dot = 42 }: { name: (typeof COLO
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          boxShadow: [lightnessOf(COLOR_PAINTS[name]) < 0.42 && `inset 0 0 0 1.5px ${C.dotRim}`, `inset 0 0 0 1.5px ${C.dotEdge}`].filter(Boolean).join(", "),
+          boxShadow: `inset 0 0 0 1.5px ${towardText(COLOR_PAINTS[name])}`,
         }}
       >
         {on && <CheckIcon size={dot * 0.57} strokeWidth={3} stroke={lightnessOf(COLOR_PAINTS[name]) > 0.7 ? "#000" : "#FFF"} />}

@@ -76,6 +76,10 @@ All the filters on one board, with Clear all and a Show button.
   </picture>
 </a>
 
+## Fixed in 1.3.8
+
+- **Colour swatches**: every dot's edge is its own colour mixed a little toward the text colour, so White shows on a light card and Black on a dark one, with no ring of another colour around any dot.
+
 ## Fixed in 1.3.7
 
 - **Colour swatches**: on a dark card a near-black dot gets a faint light edge, so Black no longer melts into the card. Other colours, and every colour on a light card, look as before.

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties, type HTMLAttributes } from "react";
+import { useState, type HTMLAttributes } from "react";
 import { cn } from "../lib/cn";
 import { CheckIcon } from "../ui/icons";
 import { resultsLabel } from "../lib/format";
@@ -152,8 +152,8 @@ export function ColorSwatches<V extends string>({
 }
 
 /**
- * The 28px dot. A faint dark hairline inside its edge lets a white dot show on a white card, and in the dark look a
- * near-black dot gets a faint light one. A chosen one carries a check, black on a light paint and white on a dark one. While loading it is a round
+ * The 28px dot. Its 1px edge is its own paint mixed a little toward the text colour, so a white dot shows on a light
+ * card and a black one on a dark card, and no dot gets a ring of another colour. A chosen one carries a check, black on a light paint and white on a dark one. While loading it is a round
  * placeholder with no paint; the paint fades in once when it arrives.
  */
 function Dot({ color, on }: { color: string; on: boolean }) {
@@ -163,16 +163,12 @@ function Dot({ color, on }: { color: string; on: boolean }) {
       key={loading ? "skeleton" : "paint"}
       aria-hidden="true"
       className={cn(
-        "relative grid size-7 shrink-0 place-items-center rounded-full",
+        "grid size-7 shrink-0 place-items-center rounded-full",
         // A swatch's paint is its meaning, so forced colours keep it.
-        loading ? SKELETON_FILL : "shadow-[inset_0_0_0_1px_var(--fu-dot-edge,rgb(0_0_0/0.12))] forced-colors:[forced-color-adjust:none]",
-        // On a dark card a near-black dot would melt in: it gets a light rim, masked by its own lightness so paints
-        // above oklch 0.42 show none.
-        !loading &&
-          "after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:shadow-[inset_0_0_0_1px_var(--fu-dot-rim,#4A4A4A)] after:[mask-image:linear-gradient(var(--dot-dark),var(--dot-dark))]",
+        loading ? SKELETON_FILL : "forced-colors:[forced-color-adjust:none]",
         arriving && ARRIVING,
       )}
-      style={loading ? undefined : ({ backgroundColor: color, "--dot-dark": `oklch(from ${color} 0 0 0 / calc((0.42 - l) * 20))` } as CSSProperties)}
+      style={loading ? undefined : { backgroundColor: color, boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${color} 82%, var(--fu-text,#F8F5F1))` }}
     >
       {!loading && (
         <CheckIcon

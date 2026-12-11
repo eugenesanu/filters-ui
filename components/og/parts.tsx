@@ -44,8 +44,6 @@ export const C = {
   rowActive: dark("--fu-row-active"),
   share: dark("--fu-share"),
   wash: dark("--fu-wash"),
-  dotEdge: dark("--fu-dot-edge"),
-  dotRim: dark("--fu-dot-rim"),
   handle: dark("--fu-handle"),
   handleEdge: dark("--fu-handle-edge"),
   shadow: dark("--fu-shadow-deep"),
