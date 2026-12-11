@@ -76,6 +76,10 @@ All the filters on one board, with Clear all and a Show button.
   </picture>
 </a>
 
+## Fixed in 1.3.7
+
+- **Colour swatches**: on a dark card a near-black dot gets a faint light edge, so Black no longer melts into the card. Other colours, and every colour on a light card, look as before.
+
 ## Fixed in 1.3.6
 
 - **Colour swatches**: the dots have no ring around them. A chosen colour shows a check in its dot, black on a light paint and white on a dark one, that draws itself in from left to right. Pressing a swatch darkens its box a little, and the dot and name no longer shrink and shift on a click.

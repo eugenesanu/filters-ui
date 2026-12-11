@@ -47,6 +47,8 @@ export const TOKENS = {
   "--fu-swatch-edge": { dark: "rgb(255 255 255/0.2)", light: "rgb(29 27 24/0.2)" },
   // Dark in both looks: it shows a white dot on a white card and melts into a dark one.
   "--fu-dot-edge": { dark: "rgb(0 0 0/0.12)", light: "rgb(0 0 0/0.12)" },
+  // The light edge a near-black colour dot gets on a dark card; none on a light one.
+  "--fu-dot-rim": { dark: "#4A4A4A", light: "rgb(0 0 0/0)" },
 
   // Text
   "--fu-text": { dark: "#F8F5F1", light: "#1B1B19" },

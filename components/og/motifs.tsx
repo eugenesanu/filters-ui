@@ -78,13 +78,13 @@ function Tile({ body, on = false, width = 184, height = 105, scale = 1 }: { body
   );
 }
 
-// Matches the swatch's check: black on a paint lighter than oklch 0.7, white below it.
-function isLight(hex: string) {
+// About a paint's oklch lightness (exact for greys), as the swatch reads it for its check and its dark-card rim.
+function lightnessOf(hex: string) {
   const [r, g, b] = [1, 3, 5].map((i) => {
     const c = parseInt(hex.slice(i, i + 2), 16) / 255;
     return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.343;
+  return Math.cbrt(0.2126 * r + 0.7152 * g + 0.0722 * b);
 }
 
 function Swatch({ name, on = false, width = 95, dot = 42 }: { name: (typeof COLORS)[number]; on?: boolean; width?: number; dot?: number }) {
@@ -99,10 +99,10 @@ function Swatch({ name, on = false, width = 95, dot = 42 }: { name: (typeof COLO
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          boxShadow: `inset 0 0 0 1.5px ${C.dotEdge}`,
+          boxShadow: [lightnessOf(COLOR_PAINTS[name]) < 0.42 && `inset 0 0 0 1.5px ${C.dotRim}`, `inset 0 0 0 1.5px ${C.dotEdge}`].filter(Boolean).join(", "),
         }}
       >
-        {on && <CheckIcon size={dot * 0.57} strokeWidth={3} stroke={isLight(COLOR_PAINTS[name]) ? "#000" : "#FFF"} />}
+        {on && <CheckIcon size={dot * 0.57} strokeWidth={3} stroke={lightnessOf(COLOR_PAINTS[name]) > 0.7 ? "#000" : "#FFF"} />}
       </div>
       <div style={{ fontSize: 19, color: C.swatchText }}>{name}</div>
     </div>

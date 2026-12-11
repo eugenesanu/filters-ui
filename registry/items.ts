@@ -196,7 +196,7 @@ export const ITEMS: RegistryItem[] = [
     entry: "registry/filters/color-swatches.tsx",
     example: "registry/examples/color-swatches.tsx",
     addedIn: "1.0.0",
-    updatedIn: "1.3.6",
+    updatedIn: "1.3.7",
     states: ["ready", "loading", "error", "empty", "zero-results", "disabled", "long-labels", "many-options"],
     stateNotes: {
       loading: "Each dot draws as a round placeholder with no paint (a chosen one is tinted) and each name as a bar; with no options yet it draws eight placeholder swatches.",
@@ -217,7 +217,7 @@ export const ITEMS: RegistryItem[] = [
       DISABLED_PROP,
     ],
     does: [
-      "Each swatch toggles on or off; several can be on.",
+      "Each swatch toggles on or off; several can be on. Dots have no ring: a faint dark hairline inside the edge keeps a white dot visible on a light card, and on a dark card a near-black dot gets a faint light edge; other paints get none.",
       "A chosen swatch gets a check in its dot, black on a light paint and white on a dark one, that draws itself in from left to right, and a soft wash behind it; the wash darkens while a swatch is pressed, and nothing moves or grows.",
       "A colour with a count of 0 is dimmed and cannot be turned on; pointing at it shows its count in the name's place.",
       "Other counts are read out but not drawn, to keep the grid calm.",
