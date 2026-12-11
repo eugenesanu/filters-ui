@@ -2,6 +2,7 @@
 
 import { useState, type HTMLAttributes } from "react";
 import { cn } from "../lib/cn";
+import { CheckIcon } from "../ui/icons";
 import { resultsLabel } from "../lib/format";
 import { foldOptions, ShowAllButton } from "../ui/show-all";
 import { ARRIVING, placeholderLabels, SKELETON_FILL, SkeletonText, useLoading } from "../ui/skeleton";
@@ -115,9 +116,10 @@ export function ColorSwatches<V extends string>({
                     className={cn(
                       SWATCH,
                       "group/swatch relative cursor-pointer",
-                      "transition-[background-color,scale,opacity] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] active:duration-75 motion-reduce:transition-none",
+                      "transition-[background-color,opacity] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] active:duration-75 motion-reduce:transition-none",
                       "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[var(--fu-accent-soft,#8FAAFF)]",
                       on ? "bg-[var(--fu-wash,rgb(255_255_255/0.08))]" : "enabled:hover:bg-[var(--fu-wash,rgb(255_255_255/0.08))]",
+                      "enabled:active:bg-[var(--fu-row-press,rgb(255_255_255/0.12))]",
                       "disabled:cursor-not-allowed",
                       none && "opacity-40 disabled:hover:opacity-80",
                       on && FORCED_ON,
@@ -150,8 +152,9 @@ export function ColorSwatches<V extends string>({
 }
 
 /**
- * The 28px dot. While loading it is a round placeholder with no paint (a chosen one keeps its ring); the paint fades in
- * once when it arrives.
+ * The 28px dot. A faint dark hairline inside its edge lets a white dot show on a white card and melts into a dark
+ * one. A chosen one carries a check, black on a light paint and white on a dark one. While loading it is a round
+ * placeholder with no paint; the paint fades in once when it arrives.
  */
 function Dot({ color, on }: { color: string; on: boolean }) {
   const { loading, arriving } = useLoading();
@@ -160,18 +163,28 @@ function Dot({ color, on }: { color: string; on: boolean }) {
       key={loading ? "skeleton" : "paint"}
       aria-hidden="true"
       className={cn(
-        "size-7 shrink-0 rounded-full border-2",
-        "transition-[border-color,box-shadow] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-        on
-          ? "border-[var(--fu-text,#F8F5F1)] shadow-[0_0_0_3px_color-mix(in_srgb,var(--fu-text,#F8F5F1)_18%,transparent)] forced-colors:border-[HighlightText]"
-          : loading
-            ? "border-transparent"
-            : "border-[var(--fu-control-border,#737373)] shadow-[0_0_0_0_color-mix(in_srgb,var(--fu-text,#F8F5F1)_18%,transparent)] group-enabled/swatch:group-hover/swatch:border-[color-mix(in_srgb,var(--fu-control-border,#737373),var(--fu-text,#F8F5F1))]",
+        "grid size-7 shrink-0 place-items-center rounded-full",
         // A swatch's paint is its meaning, so forced colours keep it.
-        loading ? SKELETON_FILL : "forced-colors:[forced-color-adjust:none]",
+        loading ? SKELETON_FILL : "shadow-[inset_0_0_0_1px_var(--fu-dot-edge,rgb(0_0_0/0.12))] forced-colors:[forced-color-adjust:none]",
         arriving && ARRIVING,
       )}
       style={loading ? undefined : { backgroundColor: color }}
-    />
+    >
+      {!loading && (
+        <CheckIcon
+          size={16}
+          strokeWidth={3}
+          // The check draws itself in from the left, short arm first; its path runs right to left (about 23 units), so
+          // the dash comes in from the path's end. It fades out.
+          className={cn(
+            "size-4 transition-opacity duration-150 motion-reduce:transition-none [&>path]:[stroke-dasharray:24]",
+            "[&>path]:transition-[stroke-dashoffset] [&>path]:duration-[320ms] [&>path]:ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:[&>path]:transition-none",
+            on ? "opacity-100 [&>path]:[stroke-dashoffset:0]" : "opacity-0 [&>path]:[stroke-dashoffset:-24]",
+          )}
+          // Lightness above 0.7 gives black, below it white; a browser without relative colours draws the name's colour.
+          style={{ color: `oklch(from ${color} calc((0.7 - l) * 1000) 0 0)` }}
+        />
+      )}
+    </span>
   );
 }

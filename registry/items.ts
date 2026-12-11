@@ -196,10 +196,10 @@ export const ITEMS: RegistryItem[] = [
     entry: "registry/filters/color-swatches.tsx",
     example: "registry/examples/color-swatches.tsx",
     addedIn: "1.0.0",
-    updatedIn: "1.3.1",
+    updatedIn: "1.3.6",
     states: ["ready", "loading", "error", "empty", "zero-results", "disabled", "long-labels", "many-options"],
     stateNotes: {
-      loading: "Each dot draws as a round placeholder with no paint (a chosen one keeps its ring) and each name as a bar; with no options yet it draws eight placeholder swatches.",
+      loading: "Each dot draws as a round placeholder with no paint (a chosen one is tinted) and each name as a bar; with no options yet it draws eight placeholder swatches.",
       "long-labels": "A name longer than its column wraps at its spaces under the dot, centred; a single word too long for the column ends in an ellipsis, and the swatch's spoken name keeps it whole.",
       "many-options": "The first 12 swatches show (collapsedCount), with any that are on, and \"Show all 30\" opens the rest.",
     },
@@ -218,7 +218,7 @@ export const ITEMS: RegistryItem[] = [
     ],
     does: [
       "Each swatch toggles on or off; several can be on.",
-      "A chosen swatch gets a light ring and a soft wash behind it.",
+      "A chosen swatch gets a check in its dot, black on a light paint and white on a dark one, that draws itself in from left to right, and a soft wash behind it; the wash darkens while a swatch is pressed, and nothing moves or grows.",
       "A colour with a count of 0 is dimmed and cannot be turned on; pointing at it shows its count in the name's place.",
       "Other counts are read out but not drawn, to keep the grid calm.",
       "A long list shows its first 12 swatches and \"Show all N\"; a long name wraps under its dot.",

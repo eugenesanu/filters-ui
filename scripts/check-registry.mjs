@@ -289,6 +289,8 @@ const DATA_COLOUR = /^\s*[A-Z][a-z]+: "#[0-9A-F]{6}",$/;
 const DATA_FILES = new Set(["registry/demo/cars.ts", "registry/examples/color-swatches.tsx"]);
 // Data, not theme: the colour name of a demo car (a record line with make: "…" or name: "…"), only in demo and example files.
 const CAR_COLOUR = /\bcolor: "[A-Z][a-z]+"/g;
+// Data, not theme: a relative colour made from an option's own paint, such as the swatch check's black or white.
+const PAINT_RELATIVE = /(?<![A-Za-z0-9-])oklch\(from \$\{/g;
 const carRecord = (path, line) => /^registry\/(demo|examples)\//.test(path) && /\b(?:make|name): "/.test(line);
 // Alpha masks: only the opacity of their stops counts. Only the mask's own value is exempt: the string assigned to a
 // MASK_… constant, a [mask-image:…] class, a maskImage: "…" style or a mask-image: … declaration. The rest of the line is checked.
@@ -343,6 +345,7 @@ for (const path of registryFiles) {
     if (DATA_FILES.has(path) && DATA_COLOUR.test(line.text)) continue;
     let bare = withoutTokens(withoutMasks(line.text));
     if (carRecord(path, bare)) bare = bare.replace(CAR_COLOUR, "DATA");
+    bare = bare.replace(PAINT_RELATIVE, "DATA");
     const raw = RAW_COLOUR.flatMap((pattern) => [...bare.matchAll(pattern)].map((match) => match[0]));
     for (const colour of new Set([...raw, ...namedInStyles(bare)])) {
       fail(`${path}:${line.n}: raw colour "${colour}" (use var(--fu-token,<its dark value>) from lib/theme.ts)`);

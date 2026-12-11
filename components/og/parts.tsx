@@ -31,7 +31,6 @@ export const C = {
   dim: dark("--fu-dim"),
   pillText: dark("--fu-pill-text"),
   swatchText: dark("--fu-swatch-text"),
-  swatchEdge: dark("--fu-swatch-edge"),
   accent: dark("--fu-accent"),
   accentSoft: dark("--fu-accent-soft"),
   accentPale: dark("--fu-accent-pale"),

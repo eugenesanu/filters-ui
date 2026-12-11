@@ -45,6 +45,8 @@ export const TOKENS = {
   "--fu-field-border": { dark: "#737373", light: "#949490" },
   "--fu-control-hover": { dark: "#A3A3A3", light: "#5B5B57" },
   "--fu-swatch-edge": { dark: "rgb(255 255 255/0.2)", light: "rgb(29 27 24/0.2)" },
+  // Dark in both looks: it shows a white dot on a white card and melts into a dark one.
+  "--fu-dot-edge": { dark: "rgb(0 0 0/0.12)", light: "rgb(0 0 0/0.12)" },
 
   // Text
   "--fu-text": { dark: "#F8F5F1", light: "#1B1B19" },

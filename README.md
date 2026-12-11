@@ -76,6 +76,10 @@ All the filters on one board, with Clear all and a Show button.
   </picture>
 </a>
 
+## Fixed in 1.3.6
+
+- **Colour swatches**: the dots have no ring around them. A chosen colour shows a check in its dot, black on a light paint and white on a dark one, that draws itself in from left to right. Pressing a swatch darkens its box a little, and the dot and name no longer shrink and shift on a click.
+
 ## Fixed in 1.3.5
 
 - **Date range**: when a range runs into the month before or after, the band fades out over that week's empty days instead of stopping square at the first or last day.
