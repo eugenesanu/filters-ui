@@ -99,7 +99,7 @@ function Swatch({ name, on = false, width = 95, dot = 42 }: { name: (typeof COLO
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          boxShadow: "inset 0 0 0 1.5px rgba(0,0,0,0.12)",
+          boxShadow: `inset 0 0 0 1.5px ${C.dotEdge}`,
         }}
       >
         {on && <CheckIcon size={dot * 0.57} strokeWidth={3} stroke={isLight(COLOR_PAINTS[name]) ? "#000" : "#FFF"} />}
